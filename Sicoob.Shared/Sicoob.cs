@@ -141,11 +141,11 @@ public abstract class Sicoob
             if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err))
             {
                 if (err.mensagens?.Length > 0)
-                    throw new ErroRequisicaoException(err);
+                    throw new ErroRequisicaoException(err, response);
             }
-            
+
             if (response.TryParseErrorResponseData(out ErroRequisicaoErrors erro))
-                throw new ErroRequisicaoException(erro);
+                throw new ErroRequisicaoException(erro, response);
         }
         response.EnsureSuccessStatusCode();
 
@@ -160,7 +160,7 @@ public abstract class Sicoob
         if (response.IsSuccessStatusCode) return;
         if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err))
         {
-            throw new ErroRequisicaoException(err);
+            throw new ErroRequisicaoException(err, response);
         }
         // Se não era um ErroRequisição, usar o erro comum
         response.EnsureSuccessStatusCode();
