@@ -183,7 +183,7 @@ public sealed class SicoobCobrancaV3 : Shared.Sicoob, ISicoobCobranca
             
             if (err.mensagens.Any(o => o.codigo == 5004)) return null;
 
-            throw new ErroRequisicaoException(err);
+            throw new ErroRequisicaoException(err, result);
         }
         result.EnsureSuccessStatusCode(); // Erro comum
         return null; // a linha de cima vai arremessar o erro padrão
