@@ -138,13 +138,13 @@ public abstract class Sicoob
 
         if (!response.IsSuccessStatusCode)
         {
-            if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err))
-            {
-                if (err.mensagens?.Length > 0)
-                    throw new ErroRequisicaoException(err, response);
-            }
+            // TryParseErrorResponseData pode devolver true com objeto nulo (corpo vazio ou "null")
+            if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err)
+                && err?.mensagens?.Length > 0)
+                throw new ErroRequisicaoException(err, response);
 
-            if (response.TryParseErrorResponseData(out ErroRequisicaoErrors erro))
+            if (response.TryParseErrorResponseData(out ErroRequisicaoErrors erro)
+                && erro is not null)
                 throw new ErroRequisicaoException(erro, response);
         }
         response.EnsureSuccessStatusCode();
@@ -158,7 +158,7 @@ public abstract class Sicoob
 
         // Processa manualmente para não envelopar demais
         if (response.IsSuccessStatusCode) return;
-        if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err))
+        if (response.TryParseErrorResponseData(out ErroRequisicaoMensagens err) && err is not null)
         {
             throw new ErroRequisicaoException(err, response);
         }
