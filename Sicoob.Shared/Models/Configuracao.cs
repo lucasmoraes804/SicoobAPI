@@ -42,6 +42,18 @@ public class Configuracao
     /// Scopo de autorização, depende do serviço a ser utilizado
     /// </summary>
     public AuthorizationScope Scope { get; set; } = new AuthorizationScope();
+    /// <summary>
+    /// Endereço do proxy (ex.: http://10.0.0.1:3128). Vazio = sem proxy explícito (usa o do sistema)
+    /// </summary>
+    public string? Proxy { get; set; }
+    /// <summary>
+    /// Usuário do proxy, se exigir autenticação
+    /// </summary>
+    public string? ProxyUsuario { get; set; }
+    /// <summary>
+    /// Senha do proxy, se exigir autenticação
+    /// </summary>
+    public string? ProxySenha { get; set; }
 }
 public class ConfiguracaoAPI : Configuracao
 {
