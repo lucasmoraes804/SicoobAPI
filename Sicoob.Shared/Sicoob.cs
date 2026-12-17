@@ -11,6 +11,7 @@ namespace Sicoob.Shared;
 using global::Sicoob.Shared.Models.Geral;
 using Simple.API;
 using System;
+using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
@@ -45,6 +46,16 @@ public abstract class Sicoob
 
         httpHandler = new HttpClientHandler();
         httpHandler.ClientCertificates.Add(certificado);
+
+        if (!string.IsNullOrWhiteSpace(config.Proxy))
+        {
+            var proxy = new WebProxy(config.Proxy, BypassOnLocal: true);
+            if (!string.IsNullOrWhiteSpace(config.ProxyUsuario))
+                proxy.Credentials = new NetworkCredential(config.ProxyUsuario, config.ProxySenha);
+
+            httpHandler.Proxy = proxy;
+            httpHandler.UseProxy = true;
+        }
 
         clientAuth = new ClientInfo(config.UrlAutenticacao, httpHandler);
     }
